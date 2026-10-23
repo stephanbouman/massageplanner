@@ -15,13 +15,13 @@ class ShowClientController extends Controller
         $upcomingAppointments = $client
             ->appointments()
             ->where('date', '>', now()->subDay())
-            ->orderBy('date')
+            ->orderByDesc('date')
             ->get();
 
         $historicAppointments = $client
             ->appointments()
             ->where('date', '<=', now()->subDay())
-            ->orderBy('date')
+            ->orderByDesc('date')
             ->get();
 
         $comments = $client

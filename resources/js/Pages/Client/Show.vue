@@ -274,7 +274,7 @@ defineProps({
                                         </div>
                                     </div>
                                     <div
-                                        v-if="upcoming_appointments.data.length === 0"
+                                        v-if="historic_appointments.data.length === 0"
                                         class="py-3 px-2"
                                     >
                                         Geen afspraken gemaakt
