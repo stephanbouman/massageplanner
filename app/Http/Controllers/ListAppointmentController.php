@@ -11,7 +11,7 @@ class ListAppointmentController extends Controller
     public function __invoke(): Response
     {
         $appointments = Appointment::query()
-            ->orderBy('date')
+            ->orderByDesc('date')
             ->with('client');
 
         if (request()->boolean('showAll') === false) {
