@@ -12,7 +12,11 @@ defineProps({
         type: Object,
         required: true,
     },
-    appointments: {
+    upcoming_appointments: {
+        type: Object,
+        required: true,
+    },
+    historic_appointments: {
         type: Object,
         required: true,
     },
@@ -163,7 +167,7 @@ defineProps({
                                     class="rounded-lg divide-y divide-gray-200 border border-gray-200 text-sm"
                                 >
                                     <div
-                                        v-for="appointment in appointments.data"
+                                        v-for="appointment in upcoming_appointments.data"
                                         class="px-3 py-3"
                                     >
                                         <InertiaLink
@@ -206,7 +210,71 @@ defineProps({
                                         </div>
                                     </div>
                                     <div
-                                        v-if="appointments.data.length === 0"
+                                        v-if="upcoming_appointments.data.length === 0"
+                                        class="py-3 px-2"
+                                    >
+                                        Geen afspraken gemaakt
+                                    </div>
+                                </div>
+                            </div>
+                          <div
+                                class="col-span-full px-4 grid md:gap-5 relative py-4 mt-5"
+                            >
+                                <div
+                                    class="flex col-span justify-between items-center"
+                                >
+                                    <DisplayHeader
+                                        >Eerdere afspraken</DisplayHeader
+                                    >
+                                </div>
+                                <div
+                                    class="rounded-lg divide-y divide-gray-200 border border-gray-200 text-sm"
+                                >
+                                    <div
+                                        v-for="appointment in historic_appointments.data"
+                                        class="px-3 py-3"
+                                    >
+                                        <InertiaLink
+                                            :href="
+                                                route('appointment.show', {
+                                                    client: client.data,
+                                                    appointment: appointment,
+                                                })
+                                            "
+                                            class="font-bold block"
+                                            >{{
+                                                appointment.type_friendly
+                                            }}</InertiaLink
+                                        >
+                                        <div
+                                            class="flex space-x-2 items-center"
+                                        >
+                                            <CalendarIcon
+                                                class="size-3 text-gray-400"
+                                            />
+                                            <span
+                                                >{{
+                                                    appointment.date_friendly
+                                                }}
+                                                uur</span
+                                            >
+                                        </div>
+                                        <div
+                                            class="flex space-x-2 items-center"
+                                        >
+                                            <ClockIcon
+                                                class="size-3 text-gray-400"
+                                            />
+                                            <span
+                                                >{{
+                                                    appointment.duration
+                                                }}
+                                                minuten</span
+                                            >
+                                        </div>
+                                    </div>
+                                    <div
+                                        v-if="upcoming_appointments.data.length === 0"
                                         class="py-3 px-2"
                                     >
                                         Geen afspraken gemaakt

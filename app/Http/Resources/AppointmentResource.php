@@ -25,7 +25,7 @@ class AppointmentResource extends JsonResource
             'client_id' => $this->client_id,
             'client_name' => $clientName,
             'date' => $this->date,
-            'date_friendly' => $this->date->isoFormat('dddd D MMMM  H:mm'),
+            'date_friendly' => $this->date->isoFormat('dddd D MMMM Y H:mm'),
             'date_formatted' => $this->date?->format('Y-m-d H:i'),
             'type' => $this->type,
             'type_friendly' => EnumTranslator::translateValue(MassageType::class, $this->type),

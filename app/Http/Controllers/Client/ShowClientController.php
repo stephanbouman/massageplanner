@@ -12,8 +12,15 @@ class ShowClientController extends Controller
 {
     public function __invoke(Client $client)
     {
-        $appointments = $client->appointments()
+        $upcomingAppointments = $client
+            ->appointments()
             ->where('date', '>', now()->subDay())
+            ->orderBy('date')
+            ->get();
+
+        $historicAppointments = $client
+            ->appointments()
+            ->where('date', '<=', now()->subDay())
             ->orderBy('date')
             ->get();
 
@@ -25,7 +32,8 @@ class ShowClientController extends Controller
         return inertia('Client/Show', [
             'client' => ClientResource::make($client),
             'comments' => CommentResource::collection($comments),
-            'appointments' => AppointmentResource::collection($appointments),
+            'upcoming_appointments' => AppointmentResource::collection($upcomingAppointments),
+            'historic_appointments' => AppointmentResource::collection($historicAppointments),
         ]);
     }
 }
