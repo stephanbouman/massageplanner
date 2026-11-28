@@ -56,6 +56,7 @@ function update() {
 </script>
 
 <template>
+    {{ form }}
     <div class="px-4 md:px-16 py-6 grid-cols-3 grid">
         <div>
             <dl class="flex space-x-1 text-xs text-slate-400 mb-1">

@@ -210,14 +210,17 @@ defineProps({
                                         </div>
                                     </div>
                                     <div
-                                        v-if="upcoming_appointments.data.length === 0"
+                                        v-if="
+                                            upcoming_appointments.data
+                                                .length === 0
+                                        "
                                         class="py-3 px-2"
                                     >
                                         Geen afspraken gemaakt
                                     </div>
                                 </div>
                             </div>
-                          <div
+                            <div
                                 class="col-span-full px-4 grid md:gap-5 relative py-4 mt-5"
                             >
                                 <div
@@ -274,7 +277,10 @@ defineProps({
                                         </div>
                                     </div>
                                     <div
-                                        v-if="historic_appointments.data.length === 0"
+                                        v-if="
+                                            historic_appointments.data
+                                                .length === 0
+                                        "
                                         class="py-3 px-2"
                                     >
                                         Geen afspraken gemaakt

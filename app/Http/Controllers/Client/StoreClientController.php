@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Client;
 
 use App\Enums\Gender;
-use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class StoreClientController extends Controller
 {
