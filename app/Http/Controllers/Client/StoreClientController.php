@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Client;
 
 use App\Enums\Gender;
+use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ class StoreClientController extends Controller
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['nullable', 'string', 'email', 'max:255', 'unique:clients'],
             'phone' => ['nullable', 'string', 'max:255'],
+            'gender' => ['nullable', Rule::enum(Gender::class)],
             'birth_date' => ['nullable', 'date'],
         ]);
 

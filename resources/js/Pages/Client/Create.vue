@@ -21,6 +21,7 @@ const form = useForm({
     last_name: "",
     email: "",
     phone: "",
+    gender: "",
     birth_date: "",
 });
 </script>
