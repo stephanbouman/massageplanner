@@ -21,6 +21,7 @@ class Appointment extends Model
         'type' => MassageType::class,
     ];
 
+    /** @return BelongsTo<Client, $this> */
     public function client(): BelongsTo
     {
         return $this->belongsTo(Client::class);
