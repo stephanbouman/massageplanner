@@ -35,7 +35,6 @@ const showNewReportForm = ref(false);
 
 <template>
     <div class="grid gap-4">
-        {{ form }}
         <div class="flex justify-between items-center">
             <h2 class="text-xl font-semibold leading-tight text-gray-800">
                 Rapportages
