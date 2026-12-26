@@ -14,7 +14,7 @@
     "bugsnag/bugsnag-laravel": "^2.29",
     "ifresh/laravel-enum-translations": "^1.0",
     "ifresh/package-health": "^1.2",
-    "inertiajs/inertia-laravel": "^2.0",
+    "inertiajs/inertia-laravel": "^3.8",
     "laravel/breeze": "^2.3",
     "laravel/framework": "^13.0",
     "laravel/pail": "^1.2",
